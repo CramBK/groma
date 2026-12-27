@@ -406,6 +406,30 @@ fn classifies_typescript_tooling_files_as_tooling_by_default() -> ErTest {
 }
 
 #[test]
+fn classifies_c_cpp_tooling_files_as_tooling_by_default() -> ErTest {
+    let repository = repository(DEFAULT_CONFIG);
+    files!(repository, {
+        ".clang-format" => "BasedOnStyle: LLVM\n",
+        "_clang-format" => "IndentWidth: 4\n",
+        ".clang-tidy" => "Checks: '-*,modernize-*'\n",
+        ".clangd" => "CompileFlags:\n  Add: [-Wall]\n",
+        "sdk/cpp/.clang-format" => "BasedOnStyle: Google\n",
+    })
+    .commit("add c/c++ tooling configs");
+
+    insta::assert_snapshot!(outcome(&repository)?, @r#"
+    .clang-format: tooling []
+    .clang-tidy: tooling []
+    .clangd: tooling []
+    _clang-format: tooling []
+    sdk/cpp/.clang-format: tooling []
+    labels: ["size/XS", "tooling-only"]
+    findings: []
+    "#);
+    Ok(())
+}
+
+#[test]
 fn classifies_insta_snapshots_and_integration_tests_as_tests_by_default() -> ErTest {
     let repository = repository(DEFAULT_CONFIG);
     files!(repository, {
