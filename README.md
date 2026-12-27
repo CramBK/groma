@@ -215,6 +215,15 @@ tooling = [
   "**/rust-toolchain.toml",
   "**/rust-toolchain",
   "**/.cargo/**",
+  "**/ruff.toml",
+  "**/.ruff.toml",
+  "**/.flake8",
+  "**/mypy.ini",
+  "**/.mypy.ini",
+  "**/pylintrc",
+  "**/.pylintrc",
+  "**/.isort.cfg",
+  "**/.python-version",
 ]
 
 [rust]
