@@ -236,6 +236,10 @@ tooling = [
   "**/biome.jsonc",
   "**/.nvmrc",
   "**/.node-version",
+  "**/.clang-format",
+  "**/_clang-format",
+  "**/.clang-tidy",
+  "**/.clangd",
 ]
 
 [rust]
