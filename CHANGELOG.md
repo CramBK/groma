@@ -10,6 +10,7 @@ The section for a version is used as the body of its GitHub release, so it has t
 
 ### Added
 
+- Default `paths.tooling` now recognizes TypeScript/JavaScript tooling (`eslint.config.*`, `.eslintrc`, `.eslintrc.*`, `.eslintignore`, `prettier.config.*`, `.prettierrc`, `.prettierrc.*`, `.prettierignore`, `biome.json`, `biome.jsonc`, `.nvmrc`, `.node-version`).
 - Default `paths.tooling` now recognizes Python tooling (`ruff.toml`, `.ruff.toml`, `.flake8`, `mypy.ini`, `.mypy.ini`, `pylintrc`, `.pylintrc`, `.isort.cfg`, `.python-version`).
 - Default `paths.tooling` now recognizes Rust tooling (`clippy.toml`, `.clippy.toml`, `rustfmt.toml`, `.rustfmt.toml`, `rust-toolchain.toml`, `rust-toolchain`, `.cargo/**`) and common repository tooling (`.gitignore`, `.gitattributes`, `.editorconfig`, `.pre-commit-config.{yaml,yml}`, `typos.toml`/`_typos.toml`/`.typos.toml`, `lychee.toml`/`.lychee.toml`, `osv-scanner.toml`).
 

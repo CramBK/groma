@@ -370,6 +370,42 @@ fn classifies_python_tooling_files_as_tooling_by_default() -> ErTest {
 }
 
 #[test]
+fn classifies_typescript_tooling_files_as_tooling_by_default() -> ErTest {
+    let repository = repository(DEFAULT_CONFIG);
+    files!(repository, {
+        "eslint.config.mjs" => "export default [];\n",
+        ".eslintrc.json" => "{}\n",
+        ".eslintignore" => "dist/\n",
+        "prettier.config.js" => "export default {};\n",
+        ".prettierrc" => "{}\n",
+        ".prettierignore" => "dist/\n",
+        "biome.json" => "{}\n",
+        "biome.jsonc" => "{}\n",
+        ".nvmrc" => "22\n",
+        ".node-version" => "22.0.0\n",
+        "apps/web/eslint.config.ts" => "export default [];\n",
+    })
+    .commit("add typescript tooling configs");
+
+    insta::assert_snapshot!(outcome(&repository)?, @r#"
+    .eslintignore: tooling []
+    .eslintrc.json: tooling []
+    .node-version: tooling []
+    .nvmrc: tooling []
+    .prettierignore: tooling []
+    .prettierrc: tooling []
+    apps/web/eslint.config.ts: tooling []
+    biome.json: tooling []
+    biome.jsonc: tooling []
+    eslint.config.mjs: tooling []
+    prettier.config.js: tooling []
+    labels: ["size/XS", "tooling-only"]
+    findings: []
+    "#);
+    Ok(())
+}
+
+#[test]
 fn classifies_insta_snapshots_and_integration_tests_as_tests_by_default() -> ErTest {
     let repository = repository(DEFAULT_CONFIG);
     files!(repository, {
