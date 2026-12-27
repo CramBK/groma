@@ -224,6 +224,18 @@ tooling = [
   "**/.pylintrc",
   "**/.isort.cfg",
   "**/.python-version",
+  "**/eslint.config.*",
+  "**/.eslintrc",
+  "**/.eslintrc.*",
+  "**/.eslintignore",
+  "**/prettier.config.*",
+  "**/.prettierrc",
+  "**/.prettierrc.*",
+  "**/.prettierignore",
+  "**/biome.json",
+  "**/biome.jsonc",
+  "**/.nvmrc",
+  "**/.node-version",
 ]
 
 [rust]
