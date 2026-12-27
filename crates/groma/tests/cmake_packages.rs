@@ -75,16 +75,20 @@ fn discovers_c_and_cpp_cmake_projects_and_skips_integration_tests() {
 
     let comment = output.comment();
     assert!(
-        comment.contains("| `c:GeoTraceC` | +1 / -0 | +3 / -1 | 0 | 0 | +3 / -1 |"),
+        comment.contains("| | Prod | Tests | Docs | Examples | Comments | Other |"),
         "{comment}"
     );
     assert!(
-        comment.contains("| `cpp:GeoTraceCpp` | +4 / -1 | 0 | 0 | 0 | +3 / -1 |"),
+        comment.contains("| `c:GeoTraceC` | +1 / -0 | +3 / -1 | 0 | +3 / -1 | 0 | 0 |"),
         "{comment}"
     );
     assert!(
-        comment.contains("- Other: +6 / -2 examples"),
-        "nested C/C++ examples should count as examples:\n{comment}"
+        comment.contains("| `cpp:GeoTraceCpp` | +4 / -1 | 0 | 0 | +3 / -1 | 0 | 0 |"),
+        "{comment}"
+    );
+    assert!(
+        !comment.contains("- Other:"),
+        "examples should have their own column instead of rolling into Other:\n{comment}"
     );
 }
 

@@ -193,27 +193,17 @@ pub(super) fn change_table(
     let (shown, folded) = rows.split_at(rows.len().min(max_rows.get()));
 
     let columns = config.publish.columns;
+    let total_row = total.table_row(columns, count_blank_lines);
+    let table_columns = ActiveColumns::for_total(total_row);
     let format_row = |name: String, counts: ChangeLineCounts| {
-        let TableRowCounts {
-            production,
-            tests,
-            docs,
-            comments,
-            other,
-        } = counts.table_row(columns, count_blank_lines);
-        format!(
-            "| {name} | {} | {} | {} | {} | {} |",
-            line_delta(production),
-            line_delta(tests),
-            line_delta(docs),
-            line_delta(comments),
-            line_delta(other)
-        )
+        let cells: Vec<String> = table_columns
+            .cells(counts.table_row(columns, count_blank_lines))
+            .into_iter()
+            .map(line_delta)
+            .collect();
+        format!("| {name} | {} |", cells.join(" | "))
     };
-    let mut lines = vec![
-        "| | Prod | Tests | Docs | Comments | Other |".to_owned(),
-        "|---|---:|---:|---:|---:|---:|".to_owned(),
-    ];
+    let mut lines = table_columns.header_lines();
     lines.extend(
         shown
             .iter()
@@ -227,16 +217,55 @@ pub(super) fn change_table(
             });
         lines.push(format_row(folded_label(folded), folded_counts));
     }
-    let total_row = total.table_row(columns, count_blank_lines);
-    lines.push(format!(
-        "| **Total** | **{}** | **{}** | **{}** | **{}** | **{}** |",
-        line_delta(total_row.production),
-        line_delta(total_row.tests),
-        line_delta(total_row.docs),
-        line_delta(total_row.comments),
-        line_delta(total_row.other)
-    ));
+    let total_cells: Vec<String> = table_columns
+        .cells(total_row)
+        .into_iter()
+        .map(|delta| format!("**{}**", line_delta(delta)))
+        .collect();
+    lines.push(format!("| **Total** | {} |", total_cells.join(" | ")));
     Some(lines.join("\n"))
+}
+
+struct ActiveColumns {
+    show_examples: bool,
+    show_benches: bool,
+}
+
+impl ActiveColumns {
+    fn for_total(total: TableRowCounts) -> Self {
+        Self {
+            show_examples: total.examples != LineDelta::default(),
+            show_benches: total.benches != LineDelta::default(),
+        }
+    }
+
+    fn header_lines(&self) -> Vec<String> {
+        let mut headers = vec!["Prod", "Tests", "Docs"];
+        if self.show_examples {
+            headers.push("Examples");
+        }
+        if self.show_benches {
+            headers.push("Benches");
+        }
+        headers.extend(["Comments", "Other"]);
+        let alignments = vec!["---:"; headers.len()].join("|");
+        vec![
+            format!("| | {} |", headers.join(" | ")),
+            format!("|---|{alignments}|"),
+        ]
+    }
+
+    fn cells(&self, row: TableRowCounts) -> Vec<LineDelta> {
+        let mut cells = vec![row.production, row.tests, row.docs];
+        if self.show_examples {
+            cells.push(row.examples);
+        }
+        if self.show_benches {
+            cells.push(row.benches);
+        }
+        cells.extend([row.comments, row.other]);
+        cells
+    }
 }
 
 /// Names the rows that did not fit, for example `_2 more crates, 1 more group, 5 more files_`.

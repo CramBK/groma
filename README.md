@@ -261,7 +261,7 @@ max_comment_bytes = 60000
 max_table_rows = 10
 show_logo = true
 count_blank_lines = false       # true counts them under Other and toward the size label
-columns = { examples = "other", benches = "other" } # "other", "docs", "tests", or "production"
+columns = { examples = "examples", benches = "benches" } # "examples", "benches", "other", "docs", "tests", "comments", or "production"
 ```
 
 </details>

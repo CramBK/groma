@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 
 use groma_model::{
     AnalysisReport, AnalyzedContent, ChangeLineCounts, Config, FileAnalysis, LabelName, LineDelta,
-    PathCategory, TableColumnMapping, TableRowCounts,
+    PathCategory, TableColumn, TableColumnMapping, TableRowCounts,
 };
 
 use super::styles::{self, styled};
@@ -290,69 +290,88 @@ fn render_table_group(
             })
     });
 
-    let rows: Vec<[String; 8]> = entries
+    let row_counts: Vec<TableRowCounts> = entries
         .iter()
-        .map(|entry| {
+        .map(|entry| entry.counts.table_row(columns, count_blank_lines))
+        .collect();
+    let show_examples = row_counts
+        .iter()
+        .any(|row| row.examples != LineDelta::default());
+    let show_benches = row_counts
+        .iter()
+        .any(|row| row.benches != LineDelta::default());
+
+    let mut headers = vec!["File", "Category", "Prod", "Tests", "Docs"];
+    if show_examples {
+        headers.push("Examples");
+    }
+    if show_benches {
+        headers.push("Benches");
+    }
+    headers.extend(["Comments", "Other", "Analyzer"]);
+
+    let rows: Vec<Vec<String>> = entries
+        .iter()
+        .zip(row_counts)
+        .map(|(entry, row)| {
             let analyzer = if entry.file.excluded_from_size {
                 format!("{} (excluded)", entry.analyzer)
             } else {
                 entry.analyzer.to_owned()
             };
-            let TableRowCounts {
-                production,
-                tests,
-                docs,
-                comments,
-                other,
-            } = entry.counts.table_row(columns, count_blank_lines);
-            [
+            let mut cells = vec![
                 entry.file.change.current_path().as_str().to_owned(),
                 category_short_name(entry.file.path_category).to_owned(),
-                compact_delta(production),
-                compact_delta(tests),
-                compact_delta(docs),
-                compact_delta(comments),
-                compact_delta(other),
+                compact_delta(row.production),
+                compact_delta(row.tests),
+                compact_delta(row.docs),
+            ];
+            if show_examples {
+                cells.push(compact_delta(row.examples));
+            }
+            if show_benches {
+                cells.push(compact_delta(row.benches));
+            }
+            cells.extend([
+                compact_delta(row.comments),
+                compact_delta(row.other),
                 analyzer,
-            ]
+            ]);
+            cells
         })
         .collect();
 
-    let headers = [
-        "File", "Category", "Prod", "Tests", "Docs", "Comments", "Other", "Analyzer",
-    ];
-    let mut widths = headers.map(str::len);
+    let mut widths: Vec<usize> = headers.iter().map(|header| header.len()).collect();
     for row in &rows {
         for (width, cell) in widths.iter_mut().zip(row.iter()) {
             *width = (*width).max(cell.len());
         }
     }
 
-    lines.push(format_table_row(&headers.map(str::to_owned), &widths));
+    let header_cells: Vec<String> = headers.into_iter().map(str::to_owned).collect();
+    lines.push(format_table_row(&header_cells, &widths));
     for row in &rows {
         lines.push(format_table_row(row, &widths));
     }
 }
 
-fn format_table_row(cells: &[String; 8], widths: &[usize; 8]) -> String {
-    format!(
-        "  {:<w0$}  {:<w1$}  {:>w2$}  {:>w3$}  {:>w4$}  {:>w5$}  {:>w6$}  {}",
-        cells[0],
-        cells[1],
-        cells[2],
-        cells[3],
-        cells[4],
-        cells[5],
-        cells[6],
-        cells[7],
-        w0 = widths[0],
-        w1 = widths[1],
-        w2 = widths[2],
-        w3 = widths[3],
-        w4 = widths[4],
-        w5 = widths[5],
-        w6 = widths[6],
-    )
+fn format_table_row(cells: &[String], widths: &[usize]) -> String {
+    let last = cells.len().saturating_sub(1);
+    let formatted: Vec<String> = cells
+        .iter()
+        .zip(widths)
+        .enumerate()
+        .map(|(index, (cell, width))| {
+            if index < 2 {
+                format!("{cell:<width$}")
+            } else if index == last {
+                cell.clone()
+            } else {
+                format!("{cell:>width$}")
+            }
+        })
+        .collect();
+    format!("  {}", formatted.join("  "))
 }
 
 fn category_heading(category: PathCategory, columns: TableColumnMapping) -> String {
@@ -362,8 +381,14 @@ fn category_heading(category: PathCategory, columns: TableColumnMapping) -> Stri
         PathCategory::Documentation => "docs".to_owned(),
         PathCategory::Ci => "ci -> other".to_owned(),
         PathCategory::Tooling => "tooling -> other".to_owned(),
-        PathCategory::Example => format!("example -> {}", columns.examples.short_name()),
-        PathCategory::Bench => format!("bench -> {}", columns.benches.short_name()),
+        PathCategory::Example => match columns.examples {
+            TableColumn::Examples => "example".to_owned(),
+            column => format!("example -> {}", column.short_name()),
+        },
+        PathCategory::Bench => match columns.benches {
+            TableColumn::Benches => "bench".to_owned(),
+            column => format!("bench -> {}", column.short_name()),
+        },
     }
 }
 
@@ -388,6 +413,8 @@ fn format_area_summary(
         production,
         tests,
         docs,
+        examples,
+        benches,
         comments,
         other,
     } = counts.table_row(columns, count_blank_lines);
@@ -395,6 +422,8 @@ fn format_area_summary(
         ("prod", production),
         ("tests", tests),
         ("docs", docs),
+        ("examples", examples),
+        ("benches", benches),
         ("comments", comments),
         ("other", other),
     ]

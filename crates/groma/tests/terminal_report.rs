@@ -153,8 +153,8 @@ fn explains_attribution_in_tree_and_table_formats() {
     let tree = repository.groma(["dry-run", "--explain"]).stdout;
     assert!(tree.contains("[Attribution]"), "{tree}");
     assert!(tree.contains("crate:demo"), "{tree}");
-    assert!(tree.contains("bench -> other (1 file)"), "{tree}");
-    assert!(tree.contains("example -> other (1 file)"), "{tree}");
+    assert!(tree.contains("bench (1 file)"), "{tree}");
+    assert!(tree.contains("example (1 file)"), "{tree}");
     assert!(tree.contains("benches/bench_a.rs"), "{tree}");
     assert!(tree.contains("examples/demo.rs"), "{tree}");
     assert!(tree.contains("(unattributed)"), "{tree}");
@@ -172,6 +172,8 @@ fn explains_attribution_in_tree_and_table_formats() {
     assert!(table.contains("[Attribution]"), "{table}");
     assert!(table.contains("File"), "{table}");
     assert!(table.contains("Category"), "{table}");
+    assert!(table.contains("Examples"), "{table}");
+    assert!(table.contains("Benches"), "{table}");
     assert!(table.contains("Analyzer"), "{table}");
     assert!(table.contains("benches/bench_a.rs"), "{table}");
     assert!(table.contains("examples/demo.rs"), "{table}");
@@ -185,10 +187,7 @@ fn area_flag_implies_explain_tree_and_filters_areas() {
     let filtered = repository.groma(["dry-run", "--area", "crate:demo"]).stdout;
     let attribution = attribution_section(&filtered);
     assert!(attribution.contains("crate:demo"), "{attribution}");
-    assert!(
-        attribution.contains("bench -> other (1 file)"),
-        "{attribution}"
-    );
+    assert!(attribution.contains("bench (1 file)"), "{attribution}");
     assert!(!attribution.contains("(unattributed)"), "{attribution}");
     assert!(!attribution.contains("scripts/check.sh"), "{attribution}");
 

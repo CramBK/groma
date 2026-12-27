@@ -117,6 +117,105 @@ fn allows_examples_to_participate_in_multiple_composition_labels() {
 }
 
 #[test]
+fn shows_examples_and_benches_columns_by_default_only_when_changed() {
+    let repository = repo_with_example_and_bench("schema_version = 1\n");
+    files!(repository, {
+        "src/lib.rs" => r"
+            pub fn lib() {}
+            pub fn extra() {}
+            ",
+    })
+    .commit("prod only");
+
+    let prod_only_comment = repository.dry_run_json().comment();
+    assert!(
+        prod_only_comment.contains("| | Prod | Tests | Docs | Comments | Other |"),
+        "{prod_only_comment}"
+    );
+    assert!(
+        !prod_only_comment.contains("Examples"),
+        "{prod_only_comment}"
+    );
+    assert!(
+        !prod_only_comment.contains("Benches"),
+        "{prod_only_comment}"
+    );
+
+    files!(repository, {
+        "examples/basic.rs" => r"
+            fn main() {
+                let _ = 1;
+            }
+            ",
+    })
+    .commit("add example change");
+
+    let with_examples_comment = repository.dry_run_json().comment();
+    assert!(
+        with_examples_comment.contains("| | Prod | Tests | Docs | Examples | Comments | Other |"),
+        "{with_examples_comment}"
+    );
+    assert!(
+        with_examples_comment.contains("| `crate:demo` | +1 / -0 | 0 | 0 | +3 / -1 | 0 | 0 |"),
+        "{with_examples_comment}"
+    );
+    assert!(
+        !with_examples_comment.contains("Benches"),
+        "{with_examples_comment}"
+    );
+    assert!(
+        !with_examples_comment.contains("- Other:"),
+        "{with_examples_comment}"
+    );
+
+    files!(repository, {
+        "benches/perf.rs" => r"
+            fn main() {
+                let _ = 2;
+            }
+            ",
+    })
+    .commit("add bench change");
+
+    let with_both_comment = repository.dry_run_json().comment();
+    assert!(
+        with_both_comment
+            .contains("| | Prod | Tests | Docs | Examples | Benches | Comments | Other |"),
+        "{with_both_comment}"
+    );
+    assert!(
+        with_both_comment
+            .contains("| `crate:demo` | +1 / -0 | 0 | 0 | +3 / -1 | +3 / -1 | 0 | 0 |"),
+        "{with_both_comment}"
+    );
+}
+
+#[test]
+fn shows_only_benches_column_when_only_benches_change() {
+    let repository = repo_with_example_and_bench("schema_version = 1\n");
+    files!(repository, {
+        "benches/perf.rs" => r"
+            fn main() {
+                let _ = 2;
+            }
+            ",
+    })
+    .commit("update bench only");
+
+    let comment = repository.dry_run_json().comment();
+    assert!(
+        comment.contains("| | Prod | Tests | Docs | Benches | Comments | Other |"),
+        "{comment}"
+    );
+    assert!(
+        comment.contains("| `crate:demo` | 0 | 0 | 0 | +3 / -1 | 0 | 0 |"),
+        "{comment}"
+    );
+    assert!(!comment.contains("Examples"), "{comment}");
+    assert!(!comment.contains("- Other:"), "{comment}");
+}
+
+#[test]
 fn applies_table_column_rollups_to_non_rust_examples_too() {
     let repository = TestRepository::new(env!("CARGO_BIN_EXE_groma"));
     repository.file(
