@@ -98,7 +98,13 @@ fn keeps_warnings_and_the_icon_when_trimming_to_the_byte_budget() {
 fn breaks_down_other_sub_buckets_in_how_this_was_counted() {
     let repository = TestRepository::new(env!("CARGO_BIN_EXE_groma"));
     files!(repository, {
-        ".groma.toml" => "schema_version = 1\n",
+        ".groma.toml" => r#"
+            schema_version = 1
+
+            [publish.columns]
+            examples = "other"
+            benches = "other"
+            "#,
         "Cargo.toml" => r#"
             [package]
             name = "widget"

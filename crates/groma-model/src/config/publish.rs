@@ -36,18 +36,26 @@ impl Default for PublishConfig {
 }
 
 /// Which summary table column `examples` and `benches` roll into.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct TableColumnMapping {
     pub examples: TableColumn,
     pub benches: TableColumn,
 }
 
+impl Default for TableColumnMapping {
+    fn default() -> Self {
+        Self {
+            examples: TableColumn::Examples,
+            benches: TableColumn::Benches,
+        }
+    }
+}
+
 /// A column in the summary comment's change table.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum TableColumn {
-    #[default]
     Other,
     #[serde(alias = "prod")]
     Production,
@@ -55,6 +63,10 @@ pub enum TableColumn {
     Tests,
     #[serde(alias = "documentation")]
     Docs,
+    #[serde(alias = "example")]
+    Examples,
+    #[serde(alias = "bench")]
+    Benches,
     Comments,
 }
 
@@ -66,6 +78,8 @@ impl TableColumn {
             Self::Production => "prod",
             Self::Tests => "tests",
             Self::Docs => "docs",
+            Self::Examples => "examples",
+            Self::Benches => "benches",
             Self::Comments => "comments",
         }
     }

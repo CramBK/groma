@@ -3,12 +3,14 @@ use std::ops::Add;
 use super::{LineCounts, LineDelta, PathCategory};
 use crate::{TableColumn, TableColumnMapping};
 
-/// Line counts rolled up into the five summary table columns.
+/// Line counts rolled up into the summary table columns.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct TableRowCounts {
     pub production: LineDelta,
     pub tests: LineDelta,
     pub docs: LineDelta,
+    pub examples: LineDelta,
+    pub benches: LineDelta,
     pub comments: LineDelta,
     pub other: LineDelta,
 }
@@ -120,13 +122,15 @@ impl ChangeLineCounts {
         }
     }
 
-    /// Rolls the buckets into the five summary table columns according to `columns`.
+    /// Rolls the buckets into the summary table columns according to `columns`.
     #[must_use]
     pub fn table_row(self, columns: TableColumnMapping, count_blank_lines: bool) -> TableRowCounts {
         let mut row = TableRowCounts {
             production: self.production,
             tests: self.test,
             docs: self.documentation,
+            examples: LineDelta::default(),
+            benches: LineDelta::default(),
             comments: self.comment,
             other: if count_blank_lines {
                 self.ci + self.tooling + self.blank
@@ -143,6 +147,8 @@ impl ChangeLineCounts {
                 TableColumn::Production => &mut row.production,
                 TableColumn::Tests => &mut row.tests,
                 TableColumn::Docs => &mut row.docs,
+                TableColumn::Examples => &mut row.examples,
+                TableColumn::Benches => &mut row.benches,
                 TableColumn::Comments => &mut row.comments,
             };
             *target = *target + delta;
