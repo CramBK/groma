@@ -55,7 +55,7 @@ jobs:
         with:
           # Runs from the default branch, so a pull request that bumps groma is still
           # published by the old version. It refuses analyses with a newer schema.
-          tool: groma@0.4.0
+          tool: groma@0.8.2
 
       - name: Publish
         env:
