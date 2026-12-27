@@ -8,6 +8,8 @@ The section for a version is used as the body of its GitHub release, so it has t
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-27
+
 ### Changed
 
 - `publish.columns` now defaults to `{ examples = "examples", benches = "benches" }`, giving examples and benches their own `Examples` and `Benches` columns in the change table (shown only when there are changes in them) instead of rolling them into `Other`. They remain configurable via `publish.columns` (for example, `"other"`, `"docs"`, or `"tests"`).
