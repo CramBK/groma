@@ -8,6 +8,8 @@ The section for a version is used as the body of its GitHub release, so it has t
 
 ## [Unreleased]
 
+## [0.8.3] - 2026-12-27
+
 ### Added
 
 - Default `paths.tooling` now recognizes C/C++ tooling (`.clang-format`, `_clang-format`, `.clang-tidy`, `.clangd`).
