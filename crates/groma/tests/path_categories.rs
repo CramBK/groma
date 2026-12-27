@@ -292,6 +292,50 @@ fn classifies_declared_example_and_bench_targets_wherever_they_live() -> ErTest 
 }
 
 #[test]
+fn classifies_rust_and_repo_tooling_files_as_tooling_by_default() -> ErTest {
+    let repository = repository(DEFAULT_CONFIG);
+    files!(repository, {
+        ".gitignore" => "target/\n",
+        ".gitattributes" => "* text=auto\n",
+        ".editorconfig" => "root = true\n",
+        ".pre-commit-config.yaml" => "repos: []\n",
+        "typos.toml" => "[default]\n",
+        "lychee.toml" => "offline = true\n",
+        "osv-scanner.toml" => "[[IgnoredVulns]]\n",
+        "clippy.toml" => "too-many-lines-threshold = 100\n",
+        ".clippy.toml" => "msrv = \"1.85\"\n",
+        "rustfmt.toml" => "edition = \"2024\"\n",
+        ".rustfmt.toml" => "max_width = 100\n",
+        "rust-toolchain.toml" => "[toolchain]\nchannel = \"stable\"\n",
+        "rust-toolchain" => "stable\n",
+        ".cargo/config.toml" => "[build]\njobs = 4\n",
+        "crates/alpha/clippy.toml" => "msrv = \"1.85\"\n",
+    })
+    .commit("add rust and repo tooling configs");
+
+    insta::assert_snapshot!(outcome(&repository)?, @r#"
+    .cargo/config.toml: tooling []
+    .clippy.toml: tooling []
+    .editorconfig: tooling []
+    .gitattributes: tooling []
+    .gitignore: tooling []
+    .pre-commit-config.yaml: tooling []
+    .rustfmt.toml: tooling []
+    clippy.toml: tooling []
+    crates/alpha/clippy.toml: tooling []
+    lychee.toml: tooling []
+    osv-scanner.toml: tooling []
+    rust-toolchain: tooling []
+    rust-toolchain.toml: tooling []
+    rustfmt.toml: tooling []
+    typos.toml: tooling []
+    labels: ["size/XS", "tooling-only"]
+    findings: []
+    "#);
+    Ok(())
+}
+
+#[test]
 fn classifies_insta_snapshots_and_integration_tests_as_tests_by_default() -> ErTest {
     let repository = repository(DEFAULT_CONFIG);
     files!(repository, {

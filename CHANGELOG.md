@@ -8,6 +8,10 @@ The section for a version is used as the body of its GitHub release, so it has t
 
 ## [Unreleased]
 
+### Added
+
+- Default `paths.tooling` now recognizes Rust tooling (`clippy.toml`, `.clippy.toml`, `rustfmt.toml`, `.rustfmt.toml`, `rust-toolchain.toml`, `rust-toolchain`, `.cargo/**`) and common repository tooling (`.gitignore`, `.gitattributes`, `.editorconfig`, `.pre-commit-config.{yaml,yml}`, `typos.toml`/`_typos.toml`/`.typos.toml`, `lychee.toml`/`.lychee.toml`, `osv-scanner.toml`).
+
 ## [0.8.2] - 2026-12-27
 
 ### Changed

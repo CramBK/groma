@@ -192,7 +192,30 @@ docs = ["docs/**", "**/*.md"]
 ci = [".github/**", ".gitlab-ci.yml", ".forgejo/**"]
 examples = ["examples/**"]      # plus every crate's own examples, found through Cargo
 benches = ["benches/**"]        # plus every crate's own benches, found through Cargo
-tooling = ["scripts/**", "justfile", "**/justfile", "**/*.just"]
+tooling = [
+  "scripts/**",
+  "justfile",
+  "**/justfile",
+  "**/*.just",
+  "**/.gitignore",
+  "**/.gitattributes",
+  "**/.editorconfig",
+  "**/.pre-commit-config.yaml",
+  "**/.pre-commit-config.yml",
+  "**/typos.toml",
+  "**/_typos.toml",
+  "**/.typos.toml",
+  "**/lychee.toml",
+  "**/.lychee.toml",
+  "**/osv-scanner.toml",
+  "**/clippy.toml",
+  "**/.clippy.toml",
+  "**/rustfmt.toml",
+  "**/.rustfmt.toml",
+  "**/rust-toolchain.toml",
+  "**/rust-toolchain",
+  "**/.cargo/**",
+]
 
 [rust]
 test_attributes = ["proptest", "rstest", "tokio::test", "test_case", "wasm_bindgen_test", "serial_test::serial", "test_log::test"]
