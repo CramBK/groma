@@ -336,6 +336,40 @@ fn classifies_rust_and_repo_tooling_files_as_tooling_by_default() -> ErTest {
 }
 
 #[test]
+fn classifies_python_tooling_files_as_tooling_by_default() -> ErTest {
+    let repository = repository(DEFAULT_CONFIG);
+    files!(repository, {
+        "ruff.toml" => "line-length = 100\n",
+        ".ruff.toml" => "line-length = 88\n",
+        ".flake8" => "[flake8]\nmax-line-length = 100\n",
+        "mypy.ini" => "[mypy]\nstrict = true\n",
+        ".mypy.ini" => "[mypy]\nwarn_unused_ignores = true\n",
+        "pylintrc" => "[MASTER]\njobs = 0\n",
+        ".pylintrc" => "[MASTER]\njobs = 1\n",
+        ".isort.cfg" => "[settings]\nprofile = black\n",
+        ".python-version" => "3.13\n",
+        "packages/app/ruff.toml" => "line-length = 100\n",
+    })
+    .commit("add python tooling configs");
+
+    insta::assert_snapshot!(outcome(&repository)?, @r#"
+    .flake8: tooling []
+    .isort.cfg: tooling []
+    .mypy.ini: tooling []
+    .pylintrc: tooling []
+    .python-version: tooling []
+    .ruff.toml: tooling []
+    mypy.ini: tooling []
+    packages/app/ruff.toml: tooling []
+    pylintrc: tooling []
+    ruff.toml: tooling []
+    labels: ["size/XS", "tooling-only"]
+    findings: []
+    "#);
+    Ok(())
+}
+
+#[test]
 fn classifies_insta_snapshots_and_integration_tests_as_tests_by_default() -> ErTest {
     let repository = repository(DEFAULT_CONFIG);
     files!(repository, {
