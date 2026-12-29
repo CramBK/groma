@@ -16,7 +16,7 @@ version = "0.8.3"
 edition = "2024"
 rust-version = "1.95"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/CramBL/groma"
+repository = "https://github.com/CramBK/groma"
 
 [workspace.dependencies]
 anstream = "1.0.1"

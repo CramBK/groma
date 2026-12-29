@@ -11,8 +11,8 @@ use groma_model::{
 use super::formatting::{code_span, either_or, line_delta};
 
 const LOGO_URL: &str =
-    "https://raw.githubusercontent.com/CramBL/groma/trunk/artwork/groma-icon.svg";
-const LOGO_LINK: &str = "https://github.com/CramBL/groma";
+    "https://raw.githubusercontent.com/CramBK/groma/trunk/artwork/groma-icon.svg";
+const LOGO_LINK: &str = "https://github.com/CramBK/groma";
 const LOGO_ALT: &str = "groma";
 const LOGO_HEIGHT_PIXELS: u32 = 40;
 
