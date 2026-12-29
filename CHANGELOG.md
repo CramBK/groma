@@ -33,13 +33,13 @@ The section for a version is used as the body of its GitHub release, so it has t
 
 ### Added
 
-- Justfile support (`justfile`, `.justfile`, `*.just`): recognized as tooling by default (`paths.tooling`) and `#` comments are classified separately from recipes (keeping `#!` shebangs and multiline strings as tooling). ([#81](https://github.com/CramBL/groma/issues/81))
-- Shell support (`.sh`, `.bash`): `#` comments are classified separately from shell commands (keeping shebang lines and `#` inside strings/heredocs as code). ([#84](https://github.com/CramBL/groma/issues/84))
-- `c:<name>` and `cpp:<name>` package discovery from `CMakeLists.txt` `project(...)` declarations, including `examples/`/`benches/` recognition, `c.discover_packages` / `cpp.discover_packages`, custom prefixes/colors, and `[[c.groups]]` / `[[cpp.groups]]`. ([#80](https://github.com/CramBL/groma/issues/80))
-- CMake support (`CMakeLists.txt`, `*.cmake`, `*.cmake.in`): `#` line comments and `#[[ ... ]]` bracket comments are classified separately from CMake commands. ([#79](https://github.com/CramBL/groma/issues/79))
-- C++ support (`.cc`, `.cpp`, `.cxx`, `.hpp`, `.hh`, `.hxx`, `.ipp`, `.tpp`): code, Doxygen doc comments (`/** ... */`, `/*! ... */`, `///`, `//!`), and plain comments (`//`, `/* ... */`) are classified separately. ([#78](https://github.com/CramBL/groma/issues/78))
-- C support (`.c`, `.h`): code, Doxygen doc comments (`/** ... */`, `/*! ... */`, `///`, `//!`), and plain comments (`//`, `/* ... */`) are classified separately. ([#83](https://github.com/CramBL/groma/issues/83))
-- Default `paths.tests` now recognizes Rust `insta` snapshots (`**/snapshots/*.snap`) and `**/integration-tests/**` directories as test files. ([#82](https://github.com/CramBL/groma/issues/82))
+- Justfile support (`justfile`, `.justfile`, `*.just`): recognized as tooling by default (`paths.tooling`) and `#` comments are classified separately from recipes (keeping `#!` shebangs and multiline strings as tooling). ([#81](https://github.com/CramBK/groma/issues/81))
+- Shell support (`.sh`, `.bash`): `#` comments are classified separately from shell commands (keeping shebang lines and `#` inside strings/heredocs as code). ([#84](https://github.com/CramBK/groma/issues/84))
+- `c:<name>` and `cpp:<name>` package discovery from `CMakeLists.txt` `project(...)` declarations, including `examples/`/`benches/` recognition, `c.discover_packages` / `cpp.discover_packages`, custom prefixes/colors, and `[[c.groups]]` / `[[cpp.groups]]`. ([#80](https://github.com/CramBK/groma/issues/80))
+- CMake support (`CMakeLists.txt`, `*.cmake`, `*.cmake.in`): `#` line comments and `#[[ ... ]]` bracket comments are classified separately from CMake commands. ([#79](https://github.com/CramBK/groma/issues/79))
+- C++ support (`.cc`, `.cpp`, `.cxx`, `.hpp`, `.hh`, `.hxx`, `.ipp`, `.tpp`): code, Doxygen doc comments (`/** ... */`, `/*! ... */`, `///`, `//!`), and plain comments (`//`, `/* ... */`) are classified separately. ([#78](https://github.com/CramBK/groma/issues/78))
+- C support (`.c`, `.h`): code, Doxygen doc comments (`/** ... */`, `/*! ... */`, `///`, `//!`), and plain comments (`//`, `/* ... */`) are classified separately. ([#83](https://github.com/CramBK/groma/issues/83))
+- Default `paths.tests` now recognizes Rust `insta` snapshots (`**/snapshots/*.snap`) and `**/integration-tests/**` directories as test files. ([#82](https://github.com/CramBK/groma/issues/82))
 
 ### Changed
 
@@ -49,11 +49,11 @@ The section for a version is used as the body of its GitHub release, so it has t
 
 ### Added
 
-- YAML support (`.yml`, `.yaml`): `#` comments in YAML files are classified separately from entries. ([#69](https://github.com/CramBL/groma/issues/69))
-- TOML support (`.toml`): `#` comments in TOML files (including `Cargo.toml` and `pyproject.toml`) are classified separately from entries. ([#68](https://github.com/CramBL/groma/issues/68))
-- `publish.columns` (`examples` and `benches`), `rules.missing_tests.satisfied_by`, and `rules.composition.docs_only_includes` / `tests_only_includes` let repositories control how `examples` and `benches` roll into summary table columns and participate in composition and missing-tests rules while keeping analysis factual. ([#66](https://github.com/CramBL/groma/issues/66))
-- The PR summary comment's "How this was counted" section now lists the non-zero sub-buckets that make up the `Other` column (`examples`, `benches`, `ci`, `tooling`, `comments`, and `blank` when counted). ([#67](https://github.com/CramBL/groma/issues/67))
-- `groma dry-run --explain[=tree|table]` and repeatable `--area <LABEL>` flags show per-file attribution, category, analyzer, and line-count buckets in terminal output (`--area` implies `--explain=tree`). ([#70](https://github.com/CramBL/groma/issues/70))
+- YAML support (`.yml`, `.yaml`): `#` comments in YAML files are classified separately from entries. ([#69](https://github.com/CramBK/groma/issues/69))
+- TOML support (`.toml`): `#` comments in TOML files (including `Cargo.toml` and `pyproject.toml`) are classified separately from entries. ([#68](https://github.com/CramBK/groma/issues/68))
+- `publish.columns` (`examples` and `benches`), `rules.missing_tests.satisfied_by`, and `rules.composition.docs_only_includes` / `tests_only_includes` let repositories control how `examples` and `benches` roll into summary table columns and participate in composition and missing-tests rules while keeping analysis factual. ([#66](https://github.com/CramBK/groma/issues/66))
+- The PR summary comment's "How this was counted" section now lists the non-zero sub-buckets that make up the `Other` column (`examples`, `benches`, `ci`, `tooling`, `comments`, and `blank` when counted). ([#67](https://github.com/CramBK/groma/issues/67))
+- `groma dry-run --explain[=tree|table]` and repeatable `--area <LABEL>` flags show per-file attribution, category, analyzer, and line-count buckets in terminal output (`--area` implies `--explain=tree`). ([#70](https://github.com/CramBK/groma/issues/70))
 
 ## [0.7.0] - 2026-12-25
 
@@ -63,7 +63,7 @@ The section for a version is used as the body of its GitHub release, so it has t
 - HTML, CSS and SCSS support (`.html`, `.htm`, `.css`, `.scss`): HTML `<!-- ... -->`, CSS `/* ... */` and SCSS `// ...` comments are classified separately from code.
 - `ts:<name>` labels for TypeScript and JavaScript packages (`package.json`), including npm, yarn, bun and pnpm workspaces, `[[typescript.groups]]`, and mixed repositories. Turn them off with `typescript.discover_packages = false`.
 - `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `bun.lock` and `bun.lockb` are left out of the size by default.
-- `[[workspace.groups]]`, `[[python.groups]]` and `[[typescript.groups]]` label several crates or packages under one label: a grouped package gets its group's label instead of its own, and the summary table folds the members of a group into a single row. A package can belong to several groups and gets the label of every one of them ([#36](https://github.com/CramBL/groma/issues/36)).
+- `[[workspace.groups]]`, `[[python.groups]]` and `[[typescript.groups]]` label several crates or packages under one label: a grouped package gets its group's label instead of its own, and the summary table folds the members of a group into a single row. A package can belong to several groups and gets the label of every one of them ([#36](https://github.com/CramBK/groma/issues/36)).
 
 ### Changed
 
@@ -146,12 +146,12 @@ The section for a version is used as the body of its GitHub release, so it has t
 
 ### Changed
 
-- The default `rust.test_attributes` list also covers `test_case`, `wasm_bindgen_test`, `serial_test::serial` and `test_log::test` ([#8](https://github.com/CramBL/groma/pull/8)).
-- `groma-analyze`: `LineClassificationInput` gained a `module_gates` field. This is a breaking change for code that constructs it directly ([#7](https://github.com/CramBL/groma/pull/7)).
-- The integration test fixtures are written as `indoc` blocks instead of escaped one-line string literals ([#6](https://github.com/CramBL/groma/pull/6)).
+- The default `rust.test_attributes` list also covers `test_case`, `wasm_bindgen_test`, `serial_test::serial` and `test_log::test` ([#8](https://github.com/CramBK/groma/pull/8)).
+- `groma-analyze`: `LineClassificationInput` gained a `module_gates` field. This is a breaking change for code that constructs it directly ([#7](https://github.com/CramBK/groma/pull/7)).
+- The integration test fixtures are written as `indoc` blocks instead of escaped one-line string literals ([#6](https://github.com/CramBK/groma/pull/6)).
 
 ### Fixed
 
-- `needs-tests` no longer fires on CI-only, example and bench changes; it only counts production lines in source files ([#5](https://github.com/CramBL/groma/pull/5), fixes [#2](https://github.com/CramBL/groma/issues/2)).
-- Files included through `#[cfg(test)] mod name;` are reported as `test` and their lines count as test lines ([#7](https://github.com/CramBL/groma/pull/7), fixes [#3](https://github.com/CramBL/groma/issues/3)).
-- A qualified test attribute such as `#[rstest::rstest]` is recognised when a single-segment `rust.test_attributes` entry matches its final segment ([#8](https://github.com/CramBL/groma/pull/8), fixes [#4](https://github.com/CramBL/groma/issues/4)).
+- `needs-tests` no longer fires on CI-only, example and bench changes; it only counts production lines in source files ([#5](https://github.com/CramBK/groma/pull/5), fixes [#2](https://github.com/CramBK/groma/issues/2)).
+- Files included through `#[cfg(test)] mod name;` are reported as `test` and their lines count as test lines ([#7](https://github.com/CramBK/groma/pull/7), fixes [#3](https://github.com/CramBK/groma/issues/3)).
+- A qualified test attribute such as `#[rstest::rstest]` is recognised when a single-segment `rust.test_attributes` entry matches its final segment ([#8](https://github.com/CramBK/groma/pull/8), fixes [#4](https://github.com/CramBK/groma/issues/4)).

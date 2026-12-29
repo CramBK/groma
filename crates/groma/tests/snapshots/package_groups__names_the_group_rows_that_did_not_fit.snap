@@ -10,4 +10,4 @@ expression: repository.dry_run_json().comment()
 | _1 more crate, 1 more group, 1 more file_ | +2 / -0 | 0 | +1 / -0 | 0 | 0 |
 | **Total** | **+3 / -0** | **0** | **+1 / -0** | **0** | **0** |
 
-<a href="https://github.com/CramBL/groma"><img src="https://raw.githubusercontent.com/CramBL/groma/trunk/artwork/groma-icon.svg" alt="groma" height="40"></a>
+<a href="https://github.com/CramBK/groma"><img src="https://raw.githubusercontent.com/CramBK/groma/trunk/artwork/groma-icon.svg" alt="groma" height="40"></a>

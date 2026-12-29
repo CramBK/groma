@@ -1,4 +1,4 @@
-# groma runs on its own pull requests; see https://github.com/CramBL/groma#configuration.
+# groma runs on its own pull requests; see https://github.com/CramBK/groma#configuration.
 schema_version = 1
 
 # Replaces the default test paths, so it restates the two defaults it extends.
