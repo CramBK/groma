@@ -8,6 +8,10 @@ The section for a version is used as the body of its GitHub release, so it has t
 
 ## [Unreleased]
 
+### Changed
+
+- Repository links now point at the renamed `CramBK` GitHub account: the workspace `repository` URL, the README artwork and badges, and the icon link groma renders at the end of every pull request summary comment. ([#106](https://github.com/CramBK/groma/pull/106))
+
 ## [0.8.3] - 2026-12-27
 
 ### Added
